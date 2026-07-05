@@ -106,16 +106,3 @@ dsr-app/
 └── data/                  # JSON data files (created at runtime)
 ```
 
-## Suggested talking points for your CEO pitch
-
-- Live demo: submit a request on the public form, then show it appearing on
-  the staff dashboard with a real countdown to the legal deadline
-- Show the vulnerability scanner catching a real issue live (paste in a
-  snippet with a hardcoded API key)
-- Frame it as: "this is a working foundation — before we put real patient
-  data through it, here's what a security/compliance review would need to
-  sign off on" (shows judgment, not just enthusiasm)
-- When describing the scanner out loud, say "automated rule-based scanner" or
-  "built-in security linter" — not "AI-powered." If asked "does it use AI,"
-  the honest answer is no, and that's a fair, defensible answer: it's fully
-  offline, has zero external dependencies, and that's the point.
