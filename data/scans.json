@@ -1,0 +1,71 @@
+[
+  {
+    "id": "scan_1783166185038",
+    "label": "Untitled scan",
+    "by": "admin@example.com",
+    "at": "2026-07-04T11:56:25.038Z",
+    "score": 0,
+    "grade": "F",
+    "findingCount": 6,
+    "findings": [
+      {
+        "id": "hardcoded-secret",
+        "severity": "critical",
+        "title": "Hardcoded credential or secret",
+        "advice": "Move secrets to environment variables or a secrets manager (e.g. Vault, AWS Secrets Manager). Never commit literal keys/passwords to source.",
+        "line": 1,
+        "snippet": "apiKey = \"sk-test-9f8a7b6c5d4e3f2g1h\""
+      },
+      {
+        "id": "hardcoded-secret",
+        "severity": "critical",
+        "title": "Hardcoded credential or secret",
+        "advice": "Move secrets to environment variables or a secrets manager (e.g. Vault, AWS Secrets Manager). Never commit literal keys/passwords to source.",
+        "line": 2,
+        "snippet": "password = \"admin123\""
+      },
+      {
+        "id": "disabled-tls-verify",
+        "severity": "critical",
+        "title": "TLS certificate verification disabled",
+        "advice": "Never disable certificate verification outside of local dev — it allows man-in-the-middle attacks.",
+        "line": 14,
+        "snippet": "rejectUnauthorized: false"
+      },
+      {
+        "id": "eval-usage",
+        "severity": "high",
+        "title": "Use of eval()",
+        "advice": "Avoid eval() on any input that could be influenced by a user — it enables arbitrary code execution.",
+        "line": 18,
+        "snippet": "eval("
+      },
+      {
+        "id": "xss-innerhtml",
+        "severity": "high",
+        "title": "Possible DOM XSS via innerHTML",
+        "advice": "Use textContent for plain text, or sanitize with DOMPurify before injecting HTML built from user input.",
+        "line": 9,
+        "snippet": ".innerHTML = "
+      },
+      {
+        "id": "insecure-random",
+        "severity": "medium",
+        "title": "Math.random() used (not cryptographically secure)",
+        "advice": "For tokens, IDs, or anything security-relevant, use crypto.randomBytes()/crypto.randomUUID() instead.",
+        "line": 12,
+        "snippet": "Math.random()"
+      }
+    ]
+  },
+  {
+    "id": "scan_1783166335001",
+    "label": "Untitled scan",
+    "by": "admin@example.com",
+    "at": "2026-07-04T11:58:55.001Z",
+    "score": 100,
+    "grade": "A",
+    "findingCount": 0,
+    "findings": []
+  }
+]

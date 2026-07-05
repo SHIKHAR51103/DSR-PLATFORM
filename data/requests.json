@@ -1,0 +1,59 @@
+[
+  {
+    "id": "DSR-MR6AXM8Y",
+    "requesterName": "Shikhar Agarwal",
+    "requesterEmail": "shikhar51103@gmail.com",
+    "framework": "DPDP",
+    "requestType": "Correction",
+    "details": "",
+    "status": "New",
+    "submittedAt": "2026-07-04T11:51:34.882Z",
+    "dueAt": "2026-10-02T11:51:34.882Z",
+    "assignedTo": "shikhar",
+    "notes": [
+      {
+        "text": "hello test",
+        "by": "admin@example.com",
+        "at": "2026-07-04T11:59:59.260Z"
+      }
+    ]
+  },
+  {
+    "id": "DSR-MR6AY2YZ",
+    "requesterName": "Shikhar Agarwal",
+    "requesterEmail": "shikhar51103@gmail.com",
+    "framework": "DPDP",
+    "requestType": "Access",
+    "details": "",
+    "status": "New",
+    "submittedAt": "2026-07-04T11:51:56.555Z",
+    "dueAt": "2026-10-02T11:51:56.555Z",
+    "assignedTo": "dev",
+    "notes": [
+      {
+        "text": "hello",
+        "by": "admin@example.com",
+        "at": "2026-07-04T12:00:13.533Z"
+      }
+    ]
+  },
+  {
+    "id": "DSR-MR7LM6IA",
+    "requesterName": "Dev Agarwal",
+    "requesterEmail": "Dev.Agarwal@gmail.com",
+    "framework": "HIPAA",
+    "requestType": "Amendment",
+    "details": "hello test",
+    "status": "In Progress",
+    "submittedAt": "2026-07-05T09:38:23.217Z",
+    "dueAt": "2026-08-04T09:38:23.217Z",
+    "assignedTo": "Shikhar",
+    "notes": [
+      {
+        "text": "Hello",
+        "by": "admin@shikhar.com",
+        "at": "2026-07-05T09:58:12.274Z"
+      }
+    ]
+  }
+]

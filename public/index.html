@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Subject Request — Submit a Request</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">Data Rights Portal<small>Privacy Request Management</small></div>
+  <nav><a href="index.html" class="active">Submit Request</a><a href="track.html">Track Request</a><a href="admin.html">Staff Login</a></nav>
+</div>
+
+<div class="container">
+  <h1>Submit a Data Subject Request</h1>
+  <p class="subtitle">Request access to, correction of, or deletion of your personal health information, in line with HIPAA, GDPR, or India's DPDP Act.</p>
+
+  <div class="card">
+    <form id="dsrForm">
+      <label for="requesterName">Full name</label>
+      <input type="text" id="requesterName" required>
+
+      <label for="requesterEmail">Email address</label>
+      <input type="email" id="requesterEmail" required>
+      <div class="help-text">We'll send status updates and use this to verify your identity when you check your request.</div>
+
+      <label for="framework">Which regulation applies to you?</label>
+      <select id="framework" required>
+        <option value="">Select…</option>
+        <option value="HIPAA">HIPAA — I'm in the US</option>
+        <option value="GDPR">GDPR — I'm in the EU/UK</option>
+        <option value="DPDP">DPDP Act — I'm in India</option>
+      </select>
+
+      <label for="requestType">Type of request</label>
+      <select id="requestType" required><option value="">Select a regulation first…</option></select>
+
+      <label for="details">Details (optional)</label>
+      <textarea id="details" placeholder="Anything that helps us locate and process your records — e.g. dates of visits, department, or specific records concerned."></textarea>
+
+      <button type="submit" class="btn">Submit Request</button>
+    </form>
+  </div>
+
+  <div class="card" id="resultCard" style="display:none;">
+    <h3 style="margin-top:0; color: var(--teal-deep);">Request submitted</h3>
+    <p>Your request ID is <span class="mono" id="reqId"></span> — save this to track your request.</p>
+    <p>Expected response by: <strong id="dueDate"></strong></p>
+  </div>
+</div>
+
+<script src="js/intake.js"></script>
+</body>
+</html>

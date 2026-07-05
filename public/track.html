@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Track Your Request</title>
+<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">Data Rights Portal<small>Privacy Request Management</small></div>
+  <nav><a href="index.html">Submit Request</a><a href="track.html" class="active">Track Request</a><a href="admin.html">Staff Login</a></nav>
+</div>
+
+<div class="container">
+  <h1>Track Your Request</h1>
+  <p class="subtitle">Enter your request ID and the email you submitted with.</p>
+
+  <div class="card">
+    <form id="trackForm">
+      <label for="id">Request ID</label>
+      <input type="text" id="id" class="mono" placeholder="DSR-XXXXXXXX" required>
+      <label for="email">Email</label>
+      <input type="email" id="email" required>
+      <button type="submit" class="btn">Check Status</button>
+    </form>
+  </div>
+
+  <div class="card" id="statusCard" style="display:none;"></div>
+</div>
+
+<script>
+document.getElementById('trackForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const id = document.getElementById('id').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const card = document.getElementById('statusCard');
+  try {
+    const res = await fetch(`/api/requests/${encodeURIComponent(id)}/status?email=${encodeURIComponent(email)}`);
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Not found');
+    card.innerHTML = `
+      <h3 style="margin-top:0;color:var(--teal-deep);">${data.requestType} Request</h3>
+      <p>Status: <span class="badge ok">${data.status}</span></p>
+      <p>Submitted: ${new Date(data.submittedAt).toLocaleDateString()}</p>
+      <p>Expected response by: <strong>${new Date(data.dueAt).toLocaleDateString()}</strong></p>
+    `;
+  } catch (err) {
+    card.innerHTML = `<p style="color:var(--rose);">${err.message}. Double-check your request ID and email.</p>`;
+  }
+  card.style.display = 'block';
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard — Data Rights Portal</title>
+<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">Data Rights Portal<small>Staff Dashboard</small></div>
+  <nav id="navLinks">
+    <a href="admin.html" class="active">Requests</a>
+    <a href="vulnscan.html">Vulnerability Scanner</a>
+    <a href="#" id="logoutLink" style="display:none;">Log Out</a>
+  </nav>
+</div>
+
+<div class="container" id="loginContainer">
+  <div class="login-box card">
+    <h1 style="font-size:1.5rem;">Staff Login</h1>
+    <form id="loginForm">
+      <label for="email">Email</label>
+      <input type="email" id="email" required>
+      <label for="password">Password</label>
+      <input type="password" id="password" required>
+      <button type="submit" class="btn">Log In</button>
+    </form>
+    <p class="help-text" id="loginError" style="color:var(--rose);"></p>
+  </div>
+</div>
+
+<div class="container" id="dashboardContainer" style="display:none;">
+  <h1>Requests Dashboard</h1>
+  <p class="subtitle">All incoming data subject requests, sorted by deadline.</p>
+
+  <div class="stat-grid" id="statGrid"></div>
+
+  <div class="card" style="padding: 16px 20px;">
+    <table id="reqTable">
+      <thead>
+        <tr><th>ID</th><th>Requester</th><th>Type</th><th>Framework</th><th>Status</th><th>Due</th><th></th></tr>
+      </thead>
+      <tbody id="reqTableBody"></tbody>
+    </table>
+    <div class="empty-state" id="emptyState" style="display:none;">No requests yet. They'll appear here as they're submitted.</div>
+  </div>
+</div>
+
+<!-- Detail modal-ish panel -->
+<div class="container" id="detailContainer" style="display:none;">
+  <button class="btn secondary" id="backBtn">&larr; Back to Requests</button>
+  <div id="detailContent"></div>
+</div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>

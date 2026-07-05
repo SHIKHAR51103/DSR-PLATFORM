@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vulnerability Scanner — Data Rights Portal</title>
+<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">Data Rights Portal<small>Staff Dashboard</small></div>
+  <nav>
+    <a href="admin.html">Requests</a>
+    <a href="vulnscan.html" class="active">Vulnerability Scanner</a>
+    <a href="#" id="logoutLink">Log Out</a>
+  </nav>
+</div>
+
+<div class="container">
+  <h1>Automated Vulnerability Scanner</h1>
+  <p class="subtitle">Paste a code snippet or file contents to scan for common security issues. Fully offline — nothing is sent to any external service, AI or otherwise.</p>
+
+  <div class="notice">This is a rule-based/heuristic scanner (pattern matching, not AI or machine learning) intended to catch common, well-known issue classes (hardcoded secrets, injection risks, weak crypto, etc). It is a first pass, not a replacement for a full security audit or penetration test before handling real patient data.</div>
+
+  <div class="card">
+    <label for="labelInput">Label (optional)</label>
+    <input type="text" id="labelInput" placeholder="e.g. billing-module.js">
+    <label for="codeInput">Code to scan</label>
+    <textarea id="codeInput" style="min-height:220px;font-family:var(--font-mono);font-size:0.85rem;" placeholder="Paste code here…"></textarea>
+    <button class="btn" id="scanBtn">Run Scan</button>
+  </div>
+
+  <div id="resultCard" style="display:none;"></div>
+
+  <div class="card">
+    <h3 style="margin-top:0;color:var(--teal-deep);">Recent Scans</h3>
+    <table>
+      <thead><tr><th>Label</th><th>Grade</th><th>Findings</th><th>When</th></tr></thead>
+      <tbody id="historyBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<script src="js/vulnscan.js"></script>
+</body>
+</html>
